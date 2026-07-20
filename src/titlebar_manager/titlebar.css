@@ -1,0 +1,271 @@
+/* ==========================================================================
+   Titlebar Manager Styles (Dark Slate Theme)
+   ========================================================================== */
+
+/* Container Base Styles */
+.titlebar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 0 16px;
+  background-color: #0f172a; /* Tech-neutral slate base */
+  border-bottom: 1px solid #1e293b;
+  color: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  user-select: none;
+  box-sizing: border-box;
+  gap: 12px;
+  overflow: hidden;
+  flex-shrink: 0; /* Prevent header from shrinking */
+}
+
+/* Left Segment */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  width: 180px; /* Standard fallback width */
+  transition: width 0.2s ease;
+}
+
+/* Constrain logo bounds to prevent SVG layout blowouts */
+.logo-container {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-container svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.app-name {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: #f1f5f9;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+/* Middle Navigation Segment */
+.nav-container {
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+  flex-shrink: 1;
+  min-width: 0;
+  height: 100%;
+  overflow-x: auto;
+  scrollbar-width: none; /* Hide for Firefox */
+  -ms-overflow-style: none; /* Hide for IE/Edge */
+}
+
+.nav-container::-webkit-scrollbar {
+  display: none; /* Hide for Chrome/Safari/Opera */
+}
+
+.nav-track {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  position: relative;
+  margin: 0 auto; /* Centers the list when possible */
+  flex-shrink: 0;
+}
+
+/* Navigation Items containing Icon + Text */
+.nav-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  cursor: pointer;
+  overflow: hidden; /* Contains the hover glow */
+  
+  /* Precision hover lighting effect base */
+  background-color: transparent;
+}
+
+/* Hover Light Emitter */
+.nav-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: radial-gradient(
+    120px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    transparent 100%
+  );
+  opacity: var(--light-opacity, 0);
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Navigation icons scale */
+.nav-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  transition: stroke 0.2s ease;
+  z-index: 2; /* Keep icon above glow */
+}
+
+.nav-label {
+  z-index: 2; /* Keep text above glow */
+}
+
+.nav-item:hover {
+  color: #f1f5f9;
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.nav-item.active {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+  font-weight: 600;
+}
+
+/* Subtle accent highlight on the active option */
+.nav-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 25%;
+  right: 25%;
+  height: 2px;
+  background-color: #f43f5e; /* Ties in with the rose signature tone of the logo */
+  border-radius: 2px;
+  z-index: 2;
+}
+
+/* Right Segment */
+.header-right-align {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  width: 180px;
+  transition: width 0.2s ease;
+}
+
+.settings-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  background-color: transparent;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.settings-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.settings-btn:hover {
+  color: #f1f5f9;
+  background-color: rgba(255, 255, 255, 0.03);
+  border-color: #475569;
+}
+
+.settings-btn:hover svg {
+  transform: rotate(45deg);
+}
+
+.settings-btn.active {
+  color: #ffffff;
+  background-color: rgba(244, 63, 94, 0.15);
+  border-color: rgba(244, 63, 94, 0.4);
+}
+
+.settings-btn.active svg {
+  stroke: #f43f5e;
+}
+
+/* ==========================================
+   PROGRESSIVE COLLAPSE BREAKPOINTS
+   ========================================== */
+
+/* Step 1 & 2: Hide brand and utility text strings on mid-tier displays */
+@media (max-width: 1024px) {
+  .app-name {
+    display: none; /* Safely hides name text, preserving logo */
+  }
+  .header-left {
+    width: auto; /* Collapse left column to content width */
+  }
+  
+  .settings-btn span {
+    display: none; /* Hide 'Settings' text, keeping the gear icon */
+  }
+  .settings-btn {
+    padding: 0 8px;
+  }
+  .header-right-align {
+    width: auto; /* Collapse right column to content width */
+  }
+}
+
+/* Step 3: Adaptive Navigation (Active-Only Text Pattern) */
+@media (max-width: 820px) {
+  /* Hide text labels on all inactive navigation tabs */
+  .nav-item:not(.active) .nav-label {
+    display: none;
+  }
+  
+  .nav-item {
+    padding: 0 10px; /* Tighten hit zones */
+    gap: 0;
+  }
+  
+  /* Maintain gap only on the active element displaying text */
+  .nav-item.active {
+    gap: 8px;
+    padding: 0 12px;
+  }
+}
+
+/* Step 4: Complete Icon Collapse on micro-displays */
+@media (max-width: 480px) {
+  .nav-item.active .nav-label {
+    display: none; /* Hide the final active label on ultra-small viewports */
+  }
+  .nav-item {
+    gap: 0;
+    padding: 0 8px;
+  }
+}

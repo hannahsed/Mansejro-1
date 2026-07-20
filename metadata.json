@@ -1,0 +1,6 @@
+{
+  "name": "MANNSEJRO",
+  "description": "An advanced 2D Vector Rigging and Texturing Graphics Editor featuring bones, Catmull-Rom splines, freehand brushes, and custom shape tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
